@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DIVYA-DATA | AI Gemstone & Remedy Recommender</title>
+    <title>DIVYA-DATA | Vedic AI Gemstone Oracle</title>
     <!-- Chart.js for interactive element analysis -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
     <style>
@@ -12,591 +12,533 @@
             --soft-lilac: #EDE9FE;
             --sky-blue: #E0F2FE;
             --cream-white: #FFFBFA;
-            --deep-purple: #4C1D95;
-            --text-main: #374151;
+            --deep-purple: #2E1065;
+            --gold: #D4AF37;
+            --text-main: #1F2937;
             --accent-gradient: linear-gradient(135deg, #F9A8D4 0%, #C084FC 100%);
-            --glass-bg: rgba(255, 255, 255, 0.7);
-            --glass-border: rgba(255, 255, 255, 0.4);
+            --glass-bg: rgba(255, 255, 255, 0.75);
+            --glass-border: rgba(255, 255, 255, 0.5);
         }
 
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            font-family: 'Georgia', serif; /* More academic/mythological feel */
         }
 
         body {
             background-color: var(--cream-white);
             background-image: 
+                url("https://www.transparenttextures.com/patterns/stardust.png"),
                 radial-gradient(at 0% 0%, var(--blush-pink) 0, transparent 50%),
-                radial-gradient(at 100% 0%, var(--sky-blue) 0, transparent 50%),
-                radial-gradient(at 50% 100%, var(--soft-lilac) 0, transparent 50%);
+                radial-gradient(at 100% 0%, var(--sky-blue) 0, transparent 50%);
             background-attachment: fixed;
             color: var(--text-main);
-            line-height: 1.6;
+            line-height: 1.8;
             min-height: 100vh;
-            overflow-x: hidden;
         }
 
         .container {
-            max-width: 800px;
+            max-width: 900px;
             margin: 0 auto;
             padding: 2rem 1rem;
         }
 
-        /* Floating Glow Effect */
-        .glow {
-            position: fixed;
-            width: 300px;
-            height: 300px;
-            background: var(--soft-lilac);
-            filter: blur(100px);
-            border-radius: 50%;
-            z-index: -1;
-            opacity: 0.5;
-            animation: float 15s infinite alternate;
-        }
-
-        @keyframes float {
-            0% { transform: translate(0, 0); }
-            100% { transform: translate(100px, 100px); }
-        }
-
         header {
             text-align: center;
-            margin-bottom: 3rem;
-            animation: fadeInDown 1s ease-out;
+            margin-bottom: 4rem;
         }
 
         .brand-name {
             font-weight: 800;
-            letter-spacing: 0.2rem;
-            font-size: 0.8rem;
+            letter-spacing: 0.4rem;
+            font-size: 0.9rem;
             color: var(--deep-purple);
             text-transform: uppercase;
-            margin-bottom: 0.5rem;
+            margin-bottom: 1rem;
             display: block;
         }
 
         h1 {
-            font-size: 2.5rem;
-            background: var(--accent-gradient);
+            font-size: 3rem;
+            background: linear-gradient(to right, #4C1D95, #D946EF);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            font-weight: 700;
+            font-weight: 900;
+            line-height: 1.2;
         }
 
         .subtitle {
             font-style: italic;
             color: #6B7280;
-            font-size: 0.95rem;
+            font-size: 1.1rem;
+            margin-top: 0.5rem;
         }
 
-        /* Glass Cards */
         .card {
             background: var(--glass-bg);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
+            backdrop-filter: blur(15px);
             border: 1px solid var(--glass-border);
-            border-radius: 24px;
-            padding: 2.5rem;
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.05);
-            margin-bottom: 2rem;
-            transition: transform 0.3s ease;
+            border-radius: 32px;
+            padding: 3rem;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            margin-bottom: 3rem;
         }
 
-        .input-group {
-            margin-bottom: 1.5rem;
-        }
-
+        .input-group { margin-bottom: 2rem; }
         label {
             display: block;
-            margin-bottom: 0.5rem;
-            font-weight: 600;
-            font-size: 0.9rem;
+            margin-bottom: 0.7rem;
+            font-weight: 700;
+            font-size: 0.95rem;
             color: var(--deep-purple);
+            text-transform: uppercase;
+            letter-spacing: 0.05rem;
         }
 
         input, select {
             width: 100%;
-            padding: 1rem;
-            border-radius: 12px;
-            border: 1px solid rgba(0,0,0,0.05);
-            background: rgba(255,255,255,0.8);
-            font-size: 1rem;
-            outline: none;
+            padding: 1.2rem;
+            border-radius: 16px;
+            border: 1px solid rgba(0,0,0,0.1);
+            background: rgba(255,255,255,0.9);
+            font-size: 1.1rem;
             transition: all 0.3s ease;
-        }
-
-        input:focus {
-            border-color: #C084FC;
-            box-shadow: 0 0 0 4px var(--soft-lilac);
         }
 
         .btn-primary {
             display: block;
             width: 100%;
-            padding: 1.2rem;
+            padding: 1.5rem;
             border: none;
-            border-radius: 16px;
+            border-radius: 20px;
             background: var(--accent-gradient);
             color: white;
-            font-size: 1.1rem;
-            font-weight: 700;
+            font-size: 1.2rem;
+            font-weight: 800;
             cursor: pointer;
-            transition: all 0.3s ease;
-            box-shadow: 0 10px 15px -3px rgba(249, 168, 212, 0.4);
-            margin-top: 2rem;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 10px 20px rgba(192, 132, 252, 0.4);
         }
 
         .btn-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 15px 25px -5px rgba(249, 168, 212, 0.5);
+            transform: scale(1.02);
+            box-shadow: 0 15px 30px rgba(192, 132, 252, 0.6);
         }
 
-        /* Results Section */
-        #results-container {
-            display: none;
-        }
-
-        .gemstone-card {
-            background: white;
-            border-radius: 24px;
-            overflow: hidden;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
-            margin-top: 2rem;
-        }
-
-        .gemstone-header {
-            background: var(--accent-gradient);
-            padding: 3rem 2rem;
-            text-align: center;
-            color: white;
-            position: relative;
-        }
-
-        .gem-icon {
-            font-size: 4rem;
-            margin-bottom: 1rem;
-            display: block;
-            filter: drop-shadow(0 5px 15px rgba(0,0,0,0.2));
-        }
-
-        .gem-name {
-            font-size: 2rem;
-            font-weight: 800;
-            margin-bottom: 0.5rem;
-        }
-
-        .logic-badge {
-            display: inline-block;
-            background: rgba(255,255,255,0.2);
-            padding: 0.4rem 1rem;
-            border-radius: 50px;
-            font-size: 0.8rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        .gem-details {
-            padding: 2.5rem;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 1.5rem;
-        }
-
-        .detail-item {
-            padding: 1rem;
-            border-bottom: 1px solid var(--blush-pink);
-        }
-
-        .detail-label {
-            font-size: 0.75rem;
-            text-transform: uppercase;
-            color: #9CA3AF;
-            margin-bottom: 0.2rem;
-        }
-
-        .detail-value {
-            font-weight: 700;
-            color: var(--deep-purple);
-        }
-
-        .remedy-section {
-            padding: 2.5rem;
-            background: var(--cream-white);
-        }
-
-        .remedy-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 1.5rem;
-        }
-
-        .remedy-box {
-            background: white;
-            padding: 1.5rem;
-            border-radius: 16px;
-            border-left: 4px solid #C084FC;
-        }
-
-        .chart-container {
-            margin: 2rem 0;
-            height: 300px;
-        }
-
-        /* Loading Animation */
+        /* Loading View */
         .loader-wrapper {
             display: none;
             text-align: center;
+            padding: 5rem 0;
+        }
+
+        .yantra-loader {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 2rem;
+            border: 2px solid var(--soft-lilac);
+            position: relative;
+            animation: rotate 10s linear infinite;
+        }
+
+        .yantra-loader::before {
+            content: "ॐ";
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 3rem;
+            color: var(--deep-purple);
+        }
+
+        @keyframes rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+        /* RESULTS UI */
+        #results-container { display: none; }
+
+        .result-section {
+            background: white;
+            border-radius: 40px;
+            overflow: hidden;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.1);
+        }
+
+        .hero-banner {
+            background: linear-gradient(rgba(46, 16, 101, 0.8), rgba(46, 16, 101, 0.8)), 
+                        url('https://images.unsplash.com/photo-1534796636912-3b95b3ab5986?auto=format&fit=crop&q=80&w=1000');
+            background-size: cover;
+            padding: 4rem 2rem;
+            text-align: center;
+            color: white;
+        }
+
+        .sanskrit-title {
+            font-size: 1.2rem;
+            letter-spacing: 3px;
+            opacity: 0.8;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .gem-main-title {
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: var(--blush-pink);
+            text-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+
+        .grid-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
             padding: 3rem;
         }
 
-        .crystal-ball {
-            width: 80px;
-            height: 80px;
-            margin: 0 auto 1.5rem;
-            border-radius: 50%;
-            background: linear-gradient(to bottom, #fff, var(--soft-lilac));
-            position: relative;
-            animation: pulse 2s infinite alternate;
-            box-shadow: 0 0 30px var(--soft-lilac);
+        .insight-card {
+            background: var(--cream-white);
+            padding: 2rem;
+            border-radius: 24px;
+            border: 1px solid #f0f0f0;
         }
 
-        @keyframes pulse {
-            from { transform: scale(1); opacity: 0.8; }
-            to { transform: scale(1.1); opacity: 1; }
-        }
-
-        /* Error Styles */
-        .error-msg {
-            background: #FEE2E2;
-            color: #B91C1C;
-            padding: 1rem;
-            border-radius: 12px;
-            margin-bottom: 1rem;
-            display: none;
-            font-size: 0.9rem;
-            border: 1px solid #FCA5A5;
-        }
-
-        @keyframes fadeInDown {
-            from { opacity: 0; transform: translateY(-20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        @media (max-width: 640px) {
-            .remedy-grid { grid-template-columns: 1fr; }
-            h1 { font-size: 1.8rem; }
-            .gemstone-header { padding: 2rem 1rem; }
-        }
-
-        footer {
-            text-align: center;
-            margin-top: 4rem;
-            padding-bottom: 2rem;
-            font-size: 0.8rem;
+        .insight-card h3 {
+            font-size: 0.85rem;
+            text-transform: uppercase;
             color: #9CA3AF;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 0.5rem;
+        }
+
+        .insight-card p { font-size: 1.1rem; font-weight: 600; color: var(--deep-purple); }
+
+        .mythological-box {
+            background: #FFF7ED;
+            margin: 0 3rem 3rem;
+            padding: 2.5rem;
+            border-radius: 24px;
+            border-left: 6px solid #F97316;
+        }
+
+        .mythological-box h4 {
+            color: #9A3412;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .vidhi-section {
+            padding: 3rem;
+            background: #FDF4FF;
+        }
+
+        .step-pill {
+            display: inline-block;
+            background: var(--soft-lilac);
+            padding: 0.3rem 1rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        .mantra-display {
+            font-size: 1.5rem;
+            text-align: center;
+            background: white;
+            padding: 2rem;
+            border: 2px dashed var(--soft-lilac);
+            border-radius: 20px;
+            margin: 2rem 0;
+            color: var(--deep-purple);
+        }
+
+        .chart-box { height: 350px; margin-top: 3rem; }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2rem; }
+            .gem-main-title { font-size: 2.2rem; }
+            .grid-details, .vidhi-section { padding: 1.5rem; }
+            .mythological-box { margin: 1rem; }
         }
     </style>
 </head>
 <body>
 
-    <div class="glow"></div>
-    
     <div class="container">
         <header>
-            <span class="brand-name">Divya-Data</span>
-            <h1>Gemstone AI Recommender</h1>
-            <p class="subtitle">Cosmic alignment through planetary resonance</p>
+            <span class="brand-name">Divya-Data | दिव्य-डाटा</span>
+            <h1>Gemstone AI Oracle</h1>
+            <p class="subtitle">Ancient Vedic Wisdom × Mythological Logic × AI Accuracy</p>
         </header>
 
-        <div id="form-card" class="card">
-            <div id="error-box" class="error-msg"></div>
-            
+        <div id="form-view" class="card">
             <div class="input-group">
-                <label for="user-name">Your Full Name</label>
-                <input type="text" id="user-name" placeholder="e.g. Alex Rivera" required>
+                <label>Jātaka (Seeker's Name)</label>
+                <input type="text" id="name" placeholder="Enter Full Name">
             </div>
 
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
                 <div class="input-group">
-                    <label for="birth-date">Birth Date</label>
-                    <input type="date" id="birth-date" required>
+                    <label>Birth Tithi (Date)</label>
+                    <input type="date" id="dob">
                 </div>
                 <div class="input-group">
-                    <label for="birth-time">Birth Time</label>
-                    <input type="time" id="birth-time" required>
+                    <label>Samaya (Exact Time)</label>
+                    <input type="time" id="tob">
                 </div>
             </div>
 
             <div class="input-group">
-                <label for="focus-area">Life Priority Focus</label>
-                <select id="focus-area">
-                    <option value="career">Career & Financial Growth (Sun/Saturn)</option>
-                    <option value="love" selected>Love, Beauty & Relationships (Venus)</option>
-                    <option value="health">Mental Peace & Vitality (Moon/Sun)</option>
-                    <option value="knowledge">Education & Wisdom (Jupiter/Mercury)</option>
-                    <option value="courage">Confidence & Ambition (Mars)</option>
+                <label>Lakshya (Primary Life Ambition)</label>
+                <select id="aim">
+                    <option value="dharma">Dharma (Duty, Soul Purpose, Health)</option>
+                    <option value="artha">Artha (Wealth, Career, Prosperity)</option>
+                    <option value="kama" selected>Kama (Love, Relationships, Arts)</option>
+                    <option value="moksha">Moksha (Knowledge, Peace, Liberation)</option>
                 </select>
             </div>
 
-            <button class="btn-primary" onclick="generateRecommendation()">Calculate Cosmic Blueprint</button>
+            <button class="btn-primary" onclick="invokeOracle()">Consult the Rishis</button>
         </div>
 
         <div id="loader" class="loader-wrapper">
-            <div class="crystal-ball"></div>
-            <p style="color: var(--deep-purple); font-weight: 600;">Consulting Planetary Transits...</p>
+            <div class="yantra-loader"></div>
+            <h3>Generating your Graha-Kundali...</h3>
+            <p>Scanning 9 celestial dimensions (Navagraha)...</p>
         </div>
 
         <div id="results-container">
-            <!-- Dynamic Result -->
+            <!-- Dynamic Injection -->
         </div>
 
-        <footer>
-            &copy; 2024 DIVYA-DATA. All calculations are based on tropical zodiac positions and elemental balancing algorithms.
+        <footer style="text-align: center; padding: 3rem; color: #9CA3AF; font-size: 0.85rem;">
+            &copy; 2024 DIVYA-DATA. All rights reserved. <br>
+            Disclaimer: Astrology is a guide for self-reflection. Personal effort (Purushartha) is paramount.
         </footer>
     </div>
 
     <script>
-        /**
-         * ENHANCED LOGIC ENGINE
-         * Based on Planetary Rulerships, Metal Frequencies & Element Dynamics
-         */
-        const PLANETS = {
-            Sun: { 
-                gem: "Ruby (Manik)", 
-                metal: "24k Gold", 
-                day: "Sunday morning", 
-                finger: "Ring Finger",
-                mantra: "Om Hram Hreem Hroum Sah Suryaya Namaha", 
-                logic: "Strengthens the soul's willpower and social status. Recommended for those lacking self-confidence or facing paternal friction.",
-                lifestyle: "Practice Surya Namaskar daily and avoid late nights to sync with solar cycles."
+        const PLANET_DATABASE = {
+            Sun: {
+                sanskrit: "Sūrya (सूर्य)",
+                gem: "Ruby",
+                vernacular: "Mānikya",
+                shakti: "Atma-Bal (Soul Force)",
+                logic: "The Sun is the King of the cabinet. If your Artha or Dharma is weak, the Sun's vibration is needed to ignite leadership and social visibility.",
+                mythology: "In the Puranas, Surya is the 'Eye of the Universe'. Ruby holds the solar fire which burns away self-doubt and lethargy.",
+                mantra: "Om Hram Hreem Hroum Sah Suryaya Namah",
+                vidhi: "Wear on a Sunday morning during the first hour of sunrise (Hora). Face East while wearing.",
+                metal: "18k-24k Gold",
+                finger: "Anamika (Ring Finger)",
+                elements: [95, 20, 40, 30]
             },
-            Moon: { 
-                gem: "Natural Pearl (Moti)", 
-                metal: "Fine Silver", 
-                day: "Monday evening", 
-                finger: "Little Finger",
-                mantra: "Om Shram Shreem Shroum Sah Chandraya Namaha", 
-                logic: "Calms the nervous system and emotional fluctuations. Essential for balancing hypersensitivity or anxiety.",
-                lifestyle: "Drink water from a silver vessel and meditate under moonlight once a week."
+            Moon: {
+                sanskrit: "Chandra (चन्द्र)",
+                gem: "Pearl",
+                vernacular: "Mukta",
+                shakti: "Manas-Shakti (Mental Peace)",
+                logic: "The Moon governs the mind (Manas). For high-stress lifestyles, the pearl's calcium-carbonate structure stabilizes emotional fluctuations.",
+                mythology: "Chandra was born during the Churning of the Ocean (Samudra Manthan). The pearl reflects the cooling nectar of immortality (Amrita).",
+                mantra: "Om Shram Shreem Shroum Sah Chandramase Namah",
+                vidhi: "Wear on a Monday evening during the waxing phase of the Moon. Purify in raw milk first.",
+                metal: "Fine Silver",
+                finger: "Kanishthika (Little Finger)",
+                elements: [20, 40, 30, 95]
             },
-            Mars: { 
-                gem: "Red Coral (Moonga)", 
-                metal: "Copper", 
-                day: "Tuesday morning", 
-                finger: "Ring Finger",
-                mantra: "Om Kram Kreem Kroum Sah Bhaumaya Namaha", 
-                logic: "Provides physical vitality and protective shields. Counteracts lethargy and strengthens one's ability to compete.",
-                lifestyle: "Engage in high-intensity exercise and include protein-rich lentils in your diet."
+            Mars: {
+                sanskrit: "Maṅgala (मङ्गल)",
+                gem: "Red Coral",
+                vernacular: "Moongā",
+                shakti: "Dhairya-Shakti (Courage)",
+                logic: "Mars is the Commander. If you face constant obstacles or lack the 'drive' to finish tasks, Red Coral provides iron-rich energy.",
+                mythology: "Born from the drop of sweat of Lord Shiva, Mars represents the earth's heat and the warrior's focus.",
+                mantra: "Om Kram Kreem Kroum Sah Bhaumaya Namah",
+                vidhi: "Wear on a Tuesday morning. Best set in copper or gold. Meditate on Lord Hanuman while wearing.",
+                metal: "Copper / Gold",
+                finger: "Anamika (Ring Finger)",
+                elements: [85, 60, 20, 20]
             },
-            Mercury: { 
-                gem: "Emerald (Panna)", 
-                metal: "Gold or Brass", 
-                day: "Wednesday morning", 
-                finger: "Little Finger",
-                mantra: "Om Bram Breem Broum Sah Budhaya Namaha", 
-                logic: "Enhances cognitive clarity and business acumen. Recommended for professionals in communication, tech, or finance.",
-                lifestyle: "Keep green plants in your workspace and read complex literature to challenge the mind."
+            Mercury: {
+                sanskrit: "Budha (बुध)",
+                gem: "Emerald",
+                vernacular: "Pannā",
+                shakti: "Buddhi (Intellectual Precision)",
+                logic: "Mercury governs speech and commerce. In the digital age, Emerald aligns your neuro-vibrations for effective communication.",
+                mythology: "Budha is the son of Moon and Jupiter's wife, representing the bridge between emotion and pure wisdom.",
+                mantra: "Om Bram Breem Broum Sah Budhaya Namah",
+                vidhi: "Wear on a Wednesday morning. Ensure the stone has high clarity to avoid 'confused' energy channels.",
+                metal: "Gold / Brass",
+                finger: "Kanishthika (Little Finger)",
+                elements: [40, 50, 95, 40]
             },
-            Jupiter: { 
-                gem: "Yellow Sapphire (Pukhraj)", 
-                metal: "Gold", 
-                day: "Thursday morning", 
-                finger: "Index Finger",
-                mantra: "Om Gram Greem Groum Sah Gurave Namaha", 
-                logic: "Attracts abundance, wisdom, and spiritual mentors. Strengthens the 'Guru' element in the birth chart.",
-                lifestyle: "Adopt a teaching hobby or volunteer in educational spaces to activate Jupiter's grace."
+            Jupiter: {
+                sanskrit: "Guru (गुरु)",
+                gem: "Yellow Sapphire",
+                vernacular: "Pukhrāj",
+                shakti: "Bhagya (Divine Fortune)",
+                logic: "Jupiter is the Great Benefactor. If your path feels blocked despite effort, the Pukhraj expands your aura to receive grace.",
+                mythology: "Brihaspati is the preceptor of the Gods. This stone is the condensed essence of sacred knowledge (Veda).",
+                mantra: "Om Gram Greem Groum Sah Gurave Namah",
+                vidhi: "Wear on a Thursday morning. Offer yellow flowers or sweets to a teacher or elder before wearing.",
+                metal: "Yellow Gold",
+                finger: "Tarjani (Index Finger)",
+                elements: [40, 80, 40, 60]
             },
-            Venus: { 
-                gem: "Diamond or White Sapphire", 
-                metal: "Platinum or Silver", 
-                day: "Friday morning", 
+            Venus: {
+                sanskrit: "Śukra (शुक्र)",
+                gem: "Diamond / White Sapphire",
+                vernacular: "Heerā / Shvet-Pukhraj",
+                shakti: "Akarshana (Magnetism)",
+                logic: "Venus governs beauty and abundance. To attract the right life partner or luxury, your 'Sukra' level must be high.",
+                mythology: "Shukracharya is the teacher of the Asuras, known for the secret of rejuvenation (Sanjivani).",
+                mantra: "Om Dram Dreem Droum Sah Shukraya Namah",
+                vidhi: "Wear on a Friday morning. Ensure the stone is brilliant and free of black spots.",
+                metal: "Platinum / Silver",
                 finger: "Middle or Little Finger",
-                mantra: "Om Dram Dreem Droum Sah Shukraya Namaha", 
-                logic: "Magnifies aesthetic appeal and relationship harmony. Ideal for artists and those seeking romantic stability.",
-                lifestyle: "Wear light pastel colors and use natural floral fragrances to enhance your aura."
+                elements: [30, 40, 70, 80]
             },
-            Saturn: { 
-                gem: "Blue Sapphire (Neelam)", 
-                metal: "Iron or Steel", 
-                day: "Saturday evening", 
-                finger: "Middle Finger",
-                mantra: "Om Pram Preem Proum Sah Shanaye Namaha", 
-                logic: "Instills discipline and protects against long-term karmic debts. Only recommended after thorough logic analysis.",
-                lifestyle: "Help those in need through manual labor or charity, and maintain strict punctuality."
+            Saturn: {
+                sanskrit: "Śani (शनि)",
+                gem: "Blue Sapphire",
+                vernacular: "Neelam",
+                shakti: "Karma-Raksha (Justice)",
+                logic: "Saturn is the cosmic judge. Blue Sapphire creates a discipline field that prevents chaotic external energies from affecting you.",
+                mythology: "Sani is the son of the Sun and Chhaya (Shadow). He moves slowly, testing the seeker's patience and truth.",
+                mantra: "Om Pram Preem Proum Sah Shanaye Namah",
+                vidhi: "Wear on a Saturday evening. Keep the stone under your pillow for one night before wearing to test compatibility.",
+                metal: "Iron / Panch-Dhatu",
+                finger: "Madhyama (Middle Finger)",
+                elements: [20, 95, 60, 20]
             }
-        };
-
-        const ELEMENTS = {
-            Fire: ["Aries", "Leo", "Sagittarius"],
-            Earth: ["Taurus", "Virgo", "Capricorn"],
-            Air: ["Gemini", "Libra", "Aquarius"],
-            Water: ["Cancer", "Scorpio", "Pisces"]
         };
 
         function getZodiac(date) {
-            const day = date.getDate();
-            const month = date.getMonth() + 1;
-            if ((month == 1 && day <= 19) || (month == 12 && day >= 22)) return "Capricorn";
-            if ((month == 1 && day >= 20) || (month == 2 && day <= 18)) return "Aquarius";
-            if ((month == 2 && day >= 19) || (month == 3 && day <= 20)) return "Pisces";
-            if ((month == 3 && day >= 21) || (month == 4 && day <= 19)) return "Aries";
-            if ((month == 4 && day >= 20) || (month == 5 && day <= 20)) return "Taurus";
-            if ((month == 5 && day >= 21) || (month == 6 && day <= 20)) return "Gemini";
-            if ((month == 6 && day >= 21) || (month == 7 && day <= 22)) return "Cancer";
-            if ((month == 7 && day >= 23) || (month == 8 && day <= 22)) return "Leo";
-            if ((month == 8 && day >= 23) || (month == 9 && day <= 22)) return "Virgo";
-            if ((month == 9 && day >= 23) || (month == 10 && day <= 22)) return "Libra";
-            if ((month == 10 && day >= 23) || (month == 11 && day <= 21)) return "Scorpio";
-            if ((month == 11 && day >= 22) || (month == 12 && day <= 21)) return "Sagittarius";
+            const m = date.getMonth() + 1;
+            const d = date.getDate();
+            if ((m == 1 && d <= 19) || (m == 12 && d >= 22)) return "Capricorn";
+            if ((m == 1 && d >= 20) || (m == 2 && d <= 18)) return "Aquarius";
+            if ((m == 2 && d >= 19) || (m == 3 && d <= 20)) return "Pisces";
+            if ((m == 3 && d >= 21) || (m == 4 && d <= 19)) return "Aries";
+            if ((m == 4 && d >= 20) || (m == 5 && d <= 20)) return "Taurus";
+            if ((m == 5 && d >= 21) || (m == 6 && d <= 20)) return "Gemini";
+            if ((m == 6 && d >= 21) || (m == 7 && d <= 22)) return "Cancer";
+            if ((m == 7 && d >= 23) || (m == 8 && d <= 22)) return "Leo";
+            if ((m == 8 && d >= 23) || (m == 9 && d <= 22)) return "Virgo";
+            if ((m == 9 && d >= 23) || (m == 10 && d <= 22)) return "Libra";
+            if ((m == 10 && d >= 23) || (m == 11 && d <= 21)) return "Scorpio";
+            if ((m == 11 && d >= 22) || (m == 12 && d <= 21)) return "Sagittarius";
         }
 
-        function calculateWeakPlanets(zodiac, focus) {
-            const mapping = {
-                career: "Sun",
-                love: "Venus",
-                health: "Moon",
-                knowledge: "Jupiter",
-                courage: "Mars"
-            };
-            
-            // Check for specific zodiac/planet incompatibilities 
-            // e.g. Saturn is often considered more demanding for Leo/Cancer
-            if (zodiac === "Leo" && focus === "career") return "Sun"; // Strengthening ruler
-            if (zodiac === "Libra" && focus === "career") return "Saturn"; // Exaltation point
-            
-            return mapping[focus] || "Jupiter";
-        }
+        function invokeOracle() {
+            const name = document.getElementById('name').value;
+            const dob = document.getElementById('dob').value;
+            const aim = document.getElementById('aim').value;
 
-        function generateRecommendation() {
-            const name = document.getElementById('user-name').value;
-            const dateInput = document.getElementById('birth-date').value;
-            const focus = document.getElementById('focus-area').value;
-            const errorBox = document.getElementById('error-box');
+            if(!name || !dob) return alert("Seeker, please provide your birth details.");
 
-            if (!name || !dateInput) {
-                errorBox.innerText = "Please share your name and birth date to consult the stars.";
-                errorBox.style.display = "block";
-                return;
-            }
-
-            errorBox.style.display = "none";
-            document.getElementById('form-card').style.opacity = "0.5";
-            document.getElementById('loader').style.display = "block";
+            document.getElementById('form-view').style.display = 'none';
+            document.getElementById('loader').style.display = 'block';
 
             setTimeout(() => {
-                const birthDate = new Date(dateInput);
+                const birthDate = new Date(dob);
                 const zodiac = getZodiac(birthDate);
-                const recommendedPlanet = calculateWeakPlanets(zodiac, focus);
-                const data = PLANETS[recommendedPlanet];
                 
-                displayResults(name, zodiac, recommendedPlanet, data);
+                // Advanced Selection Logic
+                let planet;
+                if(aim === 'dharma') planet = (zodiac === "Leo" || zodiac === "Aries") ? "Sun" : "Jupiter";
+                else if(aim === 'artha') planet = (zodiac === "Gemini" || zodiac === "Virgo") ? "Mercury" : "Saturn";
+                else if(aim === 'kama') planet = "Venus";
+                else if(aim === 'moksha') planet = "Moon";
+                else planet = "Jupiter";
+
+                const data = PLANET_DATABASE[planet];
+                renderResults(name, zodiac, data, planet);
                 
-                document.getElementById('form-card').style.display = "none";
-                document.getElementById('loader').style.display = "none";
-                document.getElementById('results-container').style.display = "block";
+                document.getElementById('loader').style.display = 'none';
+                document.getElementById('results-container').style.display = 'block';
                 
-                renderChart(zodiac);
-            }, 2000);
+                initChart(data.elements);
+            }, 2500);
         }
 
-        function displayResults(name, zodiac, planet, data) {
+        function renderResults(name, zodiac, data, key) {
             const container = document.getElementById('results-container');
-            
-            const gemIcons = {
-                Sun: "☀️", Moon: "🌙", Mars: "⚔️", Mercury: "🌿", 
-                Jupiter: "🏺", Venus: "💖", Saturn: "💎"
-            };
-
             container.innerHTML = `
-                <div class="gemstone-card">
-                    <div class="gemstone-header">
-                        <span class="gem-icon">${gemIcons[planet]}</span>
-                        <div class="logic-badge">Celestial Recommendation</div>
-                        <h2 class="gem-name">${data.gem}</h2>
-                        <p>Specially calculated for ${name}</p>
+                <div class="result-section">
+                    <div class="hero-banner">
+                        <span class="sanskrit-title">${data.sanskrit}</span>
+                        <h2 class="gem-main-title">${data.gem}</h2>
+                        <p style="margin-top:1rem; opacity:0.9; font-weight:700;">Recommended for ${name} [${zodiac} Ascendant Focus]</p>
                     </div>
 
-                    <div class="gem-details">
-                        <div class="detail-item">
-                            <div class="detail-label">Benefic Planet</div>
-                            <div class="detail-value">${planet}</div>
+                    <div class="grid-details">
+                        <div class="insight-card">
+                            <h3>Celestial Shakti</h3>
+                            <p>${data.shakti}</p>
                         </div>
-                        <div class="detail-item">
-                            <div class="detail-label">Finger Placement</div>
-                            <div class="detail-value">${data.finger}</div>
+                        <div class="insight-card">
+                            <h3>Ritual Finger</h3>
+                            <p>${data.finger}</p>
                         </div>
-                        <div class="detail-item">
-                            <div class="detail-label">Ideal Metal</div>
-                            <div class="detail-value">${data.metal}</div>
+                        <div class="insight-card">
+                            <h3>Sacred Metal</h3>
+                            <p>${data.metal}</p>
                         </div>
-                        <div class="detail-item">
-                            <div class="detail-label">Wearing Window</div>
-                            <div class="detail-value">${data.day}</div>
-                        </div>
-                        <div class="detail-item" style="grid-column: span 2;">
-                            <div class="detail-label">Justification & Logic</div>
-                            <div class="detail-value" style="font-size:0.9rem; font-weight:normal; line-height:1.4;">
-                                ${data.logic} As a <strong>${zodiac}</strong>, your elemental signature needs this specific vibrational frequency to counteract current life-focus obstacles.
-                            </div>
+                        <div class="insight-card">
+                            <h3>Vernacular Name</h3>
+                            <p>${data.vernacular}</p>
                         </div>
                     </div>
 
-                    <div class="remedy-section">
-                        <h3 style="margin-bottom:1.5rem; color:var(--deep-purple);">Holistic Remedy Protocol</h3>
+                    <div class="mythological-box">
+                        <h4>Mythological Logic (Paurāṇika Yukti)</h4>
+                        <p style="font-style:italic; line-height:1.6;">${data.mythology}</p>
+                        <p style="margin-top:1.5rem; font-weight:700; color: #7C2D12;">Why this stone? ${data.logic}</p>
+                    </div>
+
+                    <div class="vidhi-section">
+                        <h3 style="color:var(--deep-purple); margin-bottom:2rem; text-align:center; font-size:1.8rem;">Dhyāna & Vidhi (Activation Ritual)</h3>
                         
-                        <div class="remedy-grid">
-                            <div class="remedy-box">
-                                <h4 style="font-size:0.75rem; text-transform:uppercase; margin-bottom:0.5rem; color:#6B7280;">Bija Mantra (Vibration)</h4>
-                                <p style="font-weight:700; color:var(--deep-purple); font-size:1rem; line-height:1.2;">"${data.mantra}"</p>
-                                <p style="font-size:0.75rem; margin-top:0.6rem; color:#4B5563;">Vibrate this sound during your morning meditation to align with ${planet}'s frequency.</p>
+                        <div style="display:grid; grid-template-columns:1fr 1fr; gap:1.5rem;">
+                            <div style="background:white; padding:1.5rem; border-radius:20px;">
+                                <span class="step-pill">STEP 1: TIMING</span>
+                                <p style="font-size:0.95rem;">${data.vidhi}</p>
                             </div>
-                            <div class="remedy-box" style="border-left-color: var(--sky-blue);">
-                                <h4 style="font-size:0.75rem; text-transform:uppercase; margin-bottom:0.5rem; color:#6B7280;">Lifestyle Realignment</h4>
-                                <p style="font-weight:600; font-size:0.9rem;">${data.lifestyle}</p>
+                            <div style="background:white; padding:1.5rem; border-radius:20px;">
+                                <span class="step-pill">STEP 2: PURIFICATION</span>
+                                <p style="font-size:0.95rem;">Dip the ring in Gangā-jal or fresh cow's milk for 10 minutes to clear stagnant energies.</p>
                             </div>
                         </div>
 
-                        <div class="chart-container">
-                            <div style="text-align:center; font-size:0.8rem; color:#9CA3AF; margin-bottom:1rem;">Zodiac Elemental Imbalance Map</div>
+                        <div class="mantra-display">
+                            <span style="display:block; font-size:0.8rem; text-transform:uppercase; margin-bottom:0.5rem; color:#9CA3AF;">Sacred Chanting Vibration</span>
+                            ${data.mantra}
+                        </div>
+
+                        <div class="chart-box">
                             <canvas id="elementChart"></canvas>
                         </div>
 
-                        <div class="remedy-box" style="margin-top:2rem; background:rgba(237, 233, 254, 0.3); border-left:4px solid var(--blush-pink);">
-                             <h4 style="font-size:0.75rem; text-transform:uppercase; margin-bottom:0.5rem; color:#6B7280;">Final Note</h4>
-                             <p style="font-size:0.85rem;">Gemstones should touch the skin to ensure energetic transmission. Consult with a qualified professional before final purchase.</p>
-                        </div>
-
-                        <button class="btn-primary" style="background:var(--sky-blue); color:var(--deep-purple); border:1px solid var(--soft-lilac); margin-top:2.5rem;" onclick="location.reload()">Reset Cosmic Analysis</button>
+                        <button class="btn-primary" style="margin-top:3rem; background:white; color:var(--deep-purple); border:1px solid #ddd;" onclick="location.reload()">Reset Oracle Query</button>
                     </div>
                 </div>
             `;
         }
 
-        function renderChart(zodiac) {
+        function initChart(data) {
             const ctx = document.getElementById('elementChart').getContext('2d');
-            
-            let values = [20, 20, 20, 20];
-            if (ELEMENTS.Fire.includes(zodiac)) values = [85, 30, 50, 25];
-            if (ELEMENTS.Earth.includes(zodiac)) values = [25, 85, 35, 55];
-            if (ELEMENTS.Air.includes(zodiac)) values = [50, 25, 85, 30];
-            if (ELEMENTS.Water.includes(zodiac)) values = [30, 55, 25, 85];
-
             new Chart(ctx, {
                 type: 'radar',
                 data: {
-                    labels: ['Action (Fire)', 'Structure (Earth)', 'Communication (Air)', 'Fluidity (Water)'],
+                    labels: ['Fire (Tejas)', 'Earth (Prithvi)', 'Air (Vayu)', 'Water (Jal)'],
                     datasets: [{
-                        label: 'Innate Strength',
-                        data: values,
-                        backgroundColor: 'rgba(192, 132, 252, 0.2)',
-                        borderColor: '#C084FC',
-                        pointBackgroundColor: '#F9A8D4',
-                        borderWidth: 2,
-                        tension: 0.1
+                        label: 'Vibrational Alignment',
+                        data: data,
+                        backgroundColor: 'rgba(217, 70, 239, 0.2)',
+                        borderColor: '#D946EF',
+                        pointBackgroundColor: '#2E1065',
+                        borderWidth: 3
                     }]
                 },
                 options: {
@@ -604,11 +546,10 @@
                     maintainAspectRatio: false,
                     scales: {
                         r: {
-                            angleLines: { color: 'rgba(0,0,0,0.05)' },
-                            grid: { color: 'rgba(0,0,0,0.05)' },
                             suggestedMin: 0,
                             suggestedMax: 100,
-                            ticks: { display: false }
+                            ticks: { display: false },
+                            grid: { color: 'rgba(0,0,0,0.05)' }
                         }
                     },
                     plugins: {
